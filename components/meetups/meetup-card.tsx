@@ -47,8 +47,8 @@ export function MeetupCard({
   return (
     <article className={cn('paper flex flex-col gap-4 rounded-2xl p-4 md:p-5', confirmed && 'ring-2 ring-sage')}>
       <header className="flex items-start gap-3">
-        <div className="flex flex-1 flex-col gap-1">
-          <h3 className="text-balance font-serif text-xl font-semibold">{meetup.title}</h3>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <h3 className="text-balance wrap-anywhere font-serif text-xl font-semibold">{meetup.title}</h3>
           <p className="text-sm text-muted-foreground">Propuesta de {isMine ? 'vos' : (author?.name ?? 'alguien')}</p>
         </div>
         {confirmed && (

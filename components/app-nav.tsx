@@ -42,7 +42,7 @@ export function AppNav({ variant }: { variant: 'bottom' | 'top' }) {
   return (
     <nav
       aria-label="Secciones"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[max(env(safe-area-inset-bottom),0.75rem)] backdrop-blur md:hidden"
     >
       <ul className="mx-auto flex max-w-md items-stretch justify-around">
         {TABS.map(({ href, short: label, icon: Icon }) => {
@@ -53,7 +53,7 @@ export function AppNav({ variant }: { variant: 'bottom' | 'top' }) {
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex flex-col items-center gap-1 py-2.5 text-xs font-medium',
+                  'flex flex-col items-center gap-1 pt-3 pb-1 text-xs font-medium',
                   active ? 'text-foreground' : 'text-muted-foreground',
                 )}
               >

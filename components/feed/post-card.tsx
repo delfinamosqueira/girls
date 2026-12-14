@@ -44,8 +44,8 @@ export function PostCard({
       <div className="flex flex-col gap-4 p-4 md:p-5">
         <header className="flex items-center gap-3">
           <MemberAvatar name={author.name} color={author.color} image={author.image} />
-          <div className="flex flex-1 flex-col">
-            <p className="font-semibold">{author.name}</p>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <p className="truncate font-semibold">{author.name}</p>
             <p className="text-xs text-muted-foreground">
               <time dateTime={post.createdAt}>{timeFmt.format(new Date(post.createdAt))}</time>
             </p>
@@ -64,7 +64,7 @@ export function PostCard({
         </header>
 
         {post.body && (
-          <p className="whitespace-pre-wrap text-pretty font-serif text-lg leading-relaxed">{post.body}</p>
+          <p className="whitespace-pre-wrap text-pretty wrap-anywhere font-serif text-lg leading-relaxed">{post.body}</p>
         )}
 
         {post.imagePath && (
@@ -112,9 +112,9 @@ export function PostCard({
               return (
                 <li key={c.id} className="flex items-start gap-2">
                   <MemberAvatar name={who.name} color={who.color} image={who.image} size="sm" />
-                  <div className="flex-1 rounded-xl bg-muted px-3 py-2">
+                  <div className="min-w-0 flex-1 rounded-xl bg-muted px-3 py-2">
                     <p className="text-sm font-semibold">{who.name}</p>
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed">{c.body}</p>
+                    <p className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">{c.body}</p>
                   </div>
                   {c.userId === me && (
                     <button

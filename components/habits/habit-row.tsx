@@ -47,10 +47,10 @@ export function HabitRow({
     <section aria-labelledby={`habit-${habit.id}`} className="paper flex flex-col gap-4 rounded-2xl p-4 md:p-5">
       <div className="flex flex-wrap items-center gap-3">
         <span className={cn('size-3 rounded-full', tone.bg)} aria-hidden="true" />
-        <h2 id={`habit-${habit.id}`} className="flex-1 font-serif text-lg font-semibold">
+        <h2 id={`habit-${habit.id}`} className="min-w-0 flex-1 wrap-anywhere font-serif text-lg font-semibold">
           {habit.name}
         </h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="order-last w-full text-sm text-muted-foreground sm:order-none sm:w-auto">
           <span className="font-semibold text-foreground">{done}</span> de {habit.monthlyGoal} días
           <span aria-hidden="true"> · </span>
           <span className="font-semibold text-foreground">{scoreHabit(done, habit.monthlyGoal)}</span> pts
