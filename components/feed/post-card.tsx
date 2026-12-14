@@ -8,7 +8,7 @@ import { PostLink } from '@/components/feed/post-link'
 import { pastel } from '@/lib/colors'
 import { fileSrc } from '@/lib/resize-image'
 import { cn } from '@/lib/utils'
-import { POST_KIND_LABELS, REACTIONS, type FeedPost, type Member, type ReactionKey } from '@/lib/types'
+import { REACTIONS, type FeedPost, type Member, type ReactionKey } from '@/lib/types'
 
 const REACTION_ICONS: Record<ReactionKey, typeof Heart> = { heart: Heart, star: Sparkles, clap: Hand }
 
@@ -50,9 +50,6 @@ export function PostCard({
               <time dateTime={post.createdAt}>{timeFmt.format(new Date(post.createdAt))}</time>
             </p>
           </div>
-          <span className={cn('rounded-full px-3 py-1 text-xs font-medium', tone.soft, tone.text)}>
-            {POST_KIND_LABELS[post.kind] ?? 'Momento'}
-          </span>
           {post.userId === me && (
             <button
               type="button"

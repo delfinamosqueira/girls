@@ -1,7 +1,9 @@
 'use server'
 
 import { and, eq } from 'drizzle-orm'
+import { after } from 'next/server'
 import { db } from '@/lib/db'
+import { notifyOthers, notifyUser } from '@/lib/push'
 import { meetups, meetupVotes } from '@/lib/db/schema'
 import { requireUserId } from '@/lib/session'
 import { DAY_RE, VOTE_STATUS } from '@/lib/types'
@@ -35,6 +37,14 @@ export async function createMeetup(input: {
     day: input.day,
     time,
   })
+  const [, m, d] = input.day.split('-')
+  after(() =>
+    notifyOthers(userId, (name) => ({
+      title: `${name} propuso una juntada`,
+      body: `${title} · ${d}/${m}${time ? ` ${time} hs` : ''}`,
+      url: '/juntadas',
+    })),
+  )
   return { ok: true }
 }
 
@@ -45,7 +55,10 @@ export async function voteMeetup(meetupId: number, status: string, altDay: strin
     return { error: 'Elegí la fecha que proponés.' }
   }
 
-  const [meetup] = await db.select({ userId: meetups.userId }).from(meetups).where(eq(meetups.id, meetupId))
+  const [meetup] = await db
+    .select({ userId: meetups.userId, title: meetups.title })
+    .from(meetups)
+    .where(eq(meetups.id, meetupId))
   if (!meetup) return { error: 'Esa juntada ya no existe.' }
   if (meetup.userId === userId) return { error: 'Sos quien la propuso.' }
 
@@ -57,6 +70,14 @@ export async function voteMeetup(meetupId: number, status: string, altDay: strin
       target: [meetupVotes.meetupId, meetupVotes.userId],
       set: { status: values.status, altDay: values.altDay },
     })
+  const answer = status === 'yes' ? 'se suma a' : status === 'other' ? 'propuso otra fecha para' : 'respondió'
+  after(() =>
+    notifyUser(userId, meetup.userId, (name) => ({
+      title: `${name} ${answer} tu juntada`,
+      body: meetup.title,
+      url: '/juntadas',
+    })),
+  )
   return { ok: true }
 }
 

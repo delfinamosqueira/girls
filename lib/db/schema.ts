@@ -132,6 +132,14 @@ export const meetupVotes = pgTable(
   (t) => [primaryKey({ columns: [t.meetupId, t.userId] })],
 )
 
+export const pushSubscriptions = pgTable('push_subscriptions', {
+  endpoint: text('endpoint').primaryKey(),
+  userId: text('userId').notNull(),
+  p256dh: text('p256dh').notNull(),
+  auth: text('auth').notNull(),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+})
+
 export const comments = pgTable('comments', {
   id: serial('id').primaryKey(),
   postId: integer('postId').notNull(),

@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { NotificationSettings } from '@/components/notifications/notification-settings'
 import { PageHeading } from '@/components/page-heading'
 import { ProfileForm } from '@/components/profile/profile-form'
 import { isPastel } from '@/lib/colors'
@@ -15,6 +16,7 @@ export default async function ProfilePage() {
     <div className="mx-auto flex max-w-xl flex-col gap-6">
       <PageHeading eyebrow="Así te ven las demás" title="Mi perfil" />
       <ProfileForm initialName={me.name} initialColor={color && isPastel(color) ? color : 'sage'} initialImage={me.image ?? null} />
+      <NotificationSettings publicKey={process.env.VAPID_PUBLIC_KEY ?? null} />
     </div>
   )
 }

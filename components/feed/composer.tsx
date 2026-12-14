@@ -6,11 +6,9 @@ import { Button } from '@/components/ui/button'
 import { MemberAvatar } from '@/components/member-avatar'
 import { createPost } from '@/app/actions/feed'
 import { resizeImage } from '@/lib/resize-image'
-import { cn } from '@/lib/utils'
-import { POST_KINDS, type Member, type PostKind } from '@/lib/types'
+import type { Member } from '@/lib/types'
 
 export function Composer({ me, onPosted }: { me: Member; onPosted: () => void }) {
-  const [kind, setKind] = useState<PostKind>('moment')
   const [body, setBody] = useState('')
   const [link, setLink] = useState('')
   const [showLink, setShowLink] = useState(false)
@@ -48,7 +46,6 @@ export function Composer({ me, onPosted }: { me: Member; onPosted: () => void })
     e.preventDefault()
     if (!canPost) return
     const data = new FormData()
-    data.set('kind', kind)
     data.set('body', body)
     data.set('link', link)
     if (photo) data.set('file', photo)
@@ -143,24 +140,7 @@ export function Composer({ me, onPosted }: { me: Member; onPosted: () => void })
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="radiogroup" aria-label="Tipo de publicación" className="flex flex-wrap gap-2">
-          {(Object.keys(POST_KINDS) as PostKind[]).map((k) => (
-            <button
-              key={k}
-              type="button"
-              role="radio"
-              aria-checked={kind === k}
-              onClick={() => setKind(k)}
-              className={cn(
-                'rounded-full border px-3 py-1.5 text-sm transition',
-                kind === k ? 'border-foreground bg-foreground text-background' : 'border-border bg-card hover:bg-muted',
-              )}
-            >
-              {POST_KINDS[k]}
-            </button>
-          ))}
-        </div>
+      <div className="flex justify-end">
         <Button type="submit" disabled={pending || !canPost} className="rounded-full px-5">
           {pending ? 'Publicando…' : 'Publicar'}
         </Button>

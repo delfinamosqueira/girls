@@ -1,10 +1,9 @@
 import { JournalView } from '@/components/journal/journal-view'
-import { PageHeading } from '@/components/page-heading'
 
 export default function DiarioPage() {
   return (
     <>
-      <PageHeading eyebrow="Solo para vos" title="Mi Diario" />
+      <h1 className="sr-only">Journal</h1>
       <JournalView />
     </>
   )

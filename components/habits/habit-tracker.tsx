@@ -3,7 +3,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import useSWR from 'swr'
-import { PageHeading } from '@/components/page-heading'
 import { fetcher, type HabitsResponse } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { GroupBoard } from './group-board'
@@ -32,7 +31,30 @@ export function HabitTracker() {
 
   return (
     <>
-      <PageHeading eyebrow="Privados o compartidos, vos elegís" title="Mis Hábitos">
+      <h1 className="sr-only">Track de hábitos</h1>
+      <div className="mb-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
+      <div role="tablist" aria-label="Vista de hábitos" className="flex gap-1 rounded-full border border-border bg-card p-1">
+        {(
+          [
+            ['mine', 'Mis hábitos'],
+            ['group', 'Grupo y puntos'],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={view === key}
+            onClick={() => setView(key)}
+            className={cn(
+              'rounded-full px-4 py-1.5 text-sm font-medium transition',
+              view === key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
         <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
           <button
             type="button"
@@ -54,29 +76,6 @@ export function HabitTracker() {
             <span className="sr-only">Mes siguiente</span>
           </button>
         </div>
-      </PageHeading>
-
-      <div role="tablist" aria-label="Vista de hábitos" className="mb-6 flex w-fit gap-1 rounded-full border border-border bg-card p-1">
-        {(
-          [
-            ['mine', 'Mis hábitos'],
-            ['group', 'Grupo y puntos'],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={view === key}
-            onClick={() => setView(key)}
-            className={cn(
-              'rounded-full px-4 py-1.5 text-sm font-medium transition',
-              view === key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            {label}
-          </button>
-        ))}
       </div>
 
       {view === 'group' ? (
