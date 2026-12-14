@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  --font-serif: var(--font-lora), 'Lora', Georgia, serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --color-sage: var(--sage);
+  --color-lavender: var(--lavender);
+  --color-rose: var(--rose);
+  --color-sky: var(--sky);
+  --color-peach: var(--peach);
+  --color-sage-ink: var(--sage-ink);
+  --color-lavender-ink: var(--lavender-ink);
+  --color-rose-ink: var(--rose-ink);
+  --color-sky-ink: var(--sky-ink);
+  --color-peach-ink: var(--peach-ink);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+  --background: #faf8f5;
+  --foreground: #2f3e34;
+  --card: #ffffff;
+  --card-foreground: #2f3e34;
+  --popover: #ffffff;
+  --popover-foreground: #2f3e34;
+  --primary: #2f3e34;
+  --primary-foreground: #faf8f5;
+  --secondary: #f3efe8;
+  --secondary-foreground: #2f3e34;
+  --muted: #f3efe8;
+  --muted-foreground: #5f6b62;
+  --accent: #8fa893;
+  --accent-foreground: #2f3e34;
+  --destructive: #a85650;
+  --border: #e8e2d8;
+  --input: #e2dbcf;
+  --ring: #8fa893;
+  --radius: 0.875rem;
+
+  --sage: #8fa893;
+  --lavender: #c8b6e2;
+  --rose: #f2d7d9;
+  --sky: #b8d8e3;
+  --peach: #f6d6ad;
+  --sage-ink: #3f5a45;
+  --lavender-ink: #5a4880;
+  --rose-ink: #8a4b52;
+  --sky-ink: #2f5d6c;
+  --peach-ink: #80552a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@utility gingham {
+  background-color: #fffdfb;
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, var(--rose) 60%, transparent) 50%, transparent 50%),
+    linear-gradient(color-mix(in oklab, var(--rose) 60%, transparent) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+@utility gingham-sage {
+  background-color: #fffdfb;
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, var(--sage) 22%, transparent) 50%, transparent 50%),
+    linear-gradient(color-mix(in oklab, var(--sage) 22%, transparent) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+@utility paper {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 0 rgb(47 62 52 / 0.04),
+    0 10px 24px -14px rgb(47 62 52 / 0.25);
+}
