@@ -6,10 +6,10 @@ import { BookHeart, CalendarHeart, Flower2, ListChecks } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const TABS = [
-  { href: '/', label: 'Inicio', icon: Flower2 },
-  { href: '/habitos', label: 'Mis Hábitos', icon: ListChecks },
-  { href: '/diario', label: 'Mi Diario', icon: BookHeart },
-  { href: '/juntadas', label: 'Juntadas', icon: CalendarHeart },
+  { href: '/', label: 'Muro', short: 'Muro', icon: Flower2 },
+  { href: '/habitos', label: 'Track de hábitos', short: 'Hábitos', icon: ListChecks },
+  { href: '/diario', label: 'Journal', short: 'Journal', icon: BookHeart },
+  { href: '/juntadas', label: 'Juntadas', short: 'Juntadas', icon: CalendarHeart },
 ]
 
 export function AppNav({ variant }: { variant: 'bottom' | 'top' }) {
@@ -45,7 +45,7 @@ export function AppNav({ variant }: { variant: 'bottom' | 'top' }) {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="mx-auto flex max-w-md items-stretch justify-around">
-        {TABS.map(({ href, label, icon: Icon }) => {
+        {TABS.map(({ href, short: label, icon: Icon }) => {
           const active = pathname === href
           return (
             <li key={href} className="flex-1">
