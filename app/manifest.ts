@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Nuestro 2027',
-    short_name: 'Nuestro 2027',
+    name: 'Amigas',
+    short_name: 'Amigas',
     description: 'Un rincón privado para tres amigas: hábitos, cosas lindas y juntadas.',
     start_url: '/',
     scope: '/',

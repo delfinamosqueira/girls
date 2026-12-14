@@ -65,7 +65,7 @@ export function Composer({ me, onPosted }: { me: Member; onPosted: () => void })
     <form onSubmit={submit} className="paper flex flex-col gap-4 rounded-2xl p-4 md:p-5">
       <div className="flex items-start gap-3">
         <MemberAvatar name={me.name} color={me.color} image={me.image} />
-        <div className="flex flex-1 flex-col gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
           <label htmlFor="new-post" className="sr-only">
             Nueva publicación
           </label>
@@ -82,7 +82,7 @@ export function Composer({ me, onPosted }: { me: Member; onPosted: () => void })
           {preview && (
             <div className="relative self-start">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview} alt="Foto elegida para la publicación" className="max-h-64 rounded-xl object-cover" />
+              <img src={preview} alt="Foto elegida para la publicación" className="max-h-64 max-w-full rounded-xl object-cover" />
               <button
                 type="button"
                 onClick={clearPhoto}

@@ -31,7 +31,7 @@ export function EntryCard({ entry, onChange }: { entry: JournalEntry; onChange: 
         )}
       </header>
 
-      <p className="whitespace-pre-wrap text-pretty font-serif text-lg leading-relaxed">{entry.body}</p>
+      <p className="whitespace-pre-wrap text-pretty wrap-anywhere font-serif text-lg leading-relaxed">{entry.body}</p>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <button

@@ -18,7 +18,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     .where(eq(user.id, me.id))
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
       <header className="border-b border-border bg-card">
         <div className="gingham h-3" aria-hidden="true" />
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
@@ -36,7 +36,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-28 md:pb-12">{children}</main>
+      <main className="mx-auto w-full max-w-5xl flex-1 min-w-0 px-4 pt-6 pb-36 md:pb-12">{children}</main>
       <AppNav variant="bottom" />
     </div>
   )
