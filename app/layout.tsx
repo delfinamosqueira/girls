@@ -10,7 +10,15 @@ export const metadata: Metadata = {
   title: 'Nuestro 2027 · diario de tres',
   description: 'Un rincón privado para tres amigas: hábitos, cosas lindas y juntadas.',
   robots: { index: false, follow: false },
-  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  applicationName: 'Amigas',
+  appleWebApp: { capable: true, title: 'Amigas', statusBarStyle: 'default' },
+  icons: {
+    icon: [
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: { url: '/apple-icon.png', sizes: '180x180' },
+  },
 }
 
 export const viewport: Viewport = {
