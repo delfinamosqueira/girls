@@ -1,4 +1,4 @@
-import webpush from 'web-push'
+import * as webpush from 'web-push'
 import { eq, inArray, ne } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { pushSubscriptions, user } from '@/lib/db/schema'
